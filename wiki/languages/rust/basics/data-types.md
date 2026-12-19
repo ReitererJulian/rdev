@@ -1,112 +1,8 @@
-# Rust Basics
+# Data Types
 
-File names with more than one word should use an underscore to seperate the words, such as `hello_world.rs`.
+## Type Inference and Annotations
 
-## Hello World
-
-```rust
-fn main() {
-    println!("Hello, world!");
-}
-```
-
-Lets look at this code:
-
-- `fn main() {}` is a special type of function. Its always the first code that runs in every executable rust file.
-- `println!("Hello, world!");` this line prints the text to the screen, but there is one important detail. The `!` after `println` means that it calls a `Rust macro` instead of a function. 
-
-## Variables and Mutability
-
-By default, variables are immutable. This is one of the ways Rust helps you to write your code in a way that takes advantage of the safety and easy concurrency that Rust offers. However, you still have the option to make your variables mutable.
-
-When a variable is immutable, once a value is bound to a name, you can’t change that value.
-
-```rust
-fn main() {
-    let x = 5;
-    println!("The value of x is: {x}");
-    x = 6;
-    println!("The value of x is: {x}");
-}
-```
-
-Running this code, you will receive an error message regarding an immutability error.
-
-It’s important that we get compile-time errors when we attempt to change a value that’s designated as immutable, because this very situation can lead to bugs.
-
-But mutability can be very useful and can make code more convenient to write. Although variables are immutable by default, you can make them mutable by adding `mut` in front of the variable name.
-
-```rust
-fn main() {
-    let mut x = 5;
-    println!("The value of x is: {x}");
-    x = 6;
-    println!("The value of x is: {x}");
-}
-```
-
-### Shadowing
-
-Shadowing allows you to declare a new variable with the same name as an existing variable using the `let` keyword.
-
-The new variable shadows the previous one, meaning that Rust uses the new variable whenever its name is referenced.
-
-```rust
-fn main() {
-    let x = 5;
-
-    let x = x + 1; // x is now 6
-
-    {
-        let x = x * 2;
-        println!("{x}"); // 12
-    }
-
-    println!("{x}"); // 6
-}
-```
-
-Shadowing respects scopes. The variable declared inside the inner scope only exists within that scope. Once the scope ends, the outer variable becomes accessible again.
-
-#### Shadowing vs. Mutability
-
-Shadowing is useful when transforming a value while keeping the same variable name. Unlike mutability, it allows the data type to change and preserves immutability by default. Mutability should be used when an existing value needs to change repeatedly during program execution.
-
-Unlike `mut`, shadowing creates a new variable binding instead of modifying an existing one. This also allows the variable type to change.
-
-```rust
-let value = "42";                  // &str
-let value = value.parse::<i32>().unwrap(); // i32
-```
-
-This would not be possible using `mut`, because a mutable variable cannot change its type.
-
-|Shadowing (`let`)|Mutability (`mut`)|
-|---|---|
-|Creates a new variable binding|Modifies an existing variable|
-|Can change the data type|Cannot change the data type|
-|Respects scopes|Modifies the original variable|
-|Remains immutable by default|Allows further modifications|
-
-Shadowing is particularly useful when transforming or converting data without introducing unnecessary variable names.
-
-For example, in the Pi Monitor project:
-
-```rust
-let output = Command::new("hostname")
-    .output()
-    .expect("Failed to execute process");
-
-let output = String::from_utf8_lossy(&output.stdout);
-```
-
-Here, `output` initially represents the process result and is then shadowed by its converted text representation.
-
-## Data Types
-
-Every value in Rust is of a certain data type, which tells Rust what kind of data is being specified so that it knows how to work with that data.
-
-Keep in mind that Rust is a statically typed language, which means that it must know the types of all variables at compile time.
+Every value has a type that tells Rust how to work with it. Rust is statically typed, so it must know the type of every variable at compile time.
 
 In most cases, Rust uses type inference to determine the data type automatically. If the type cannot be inferred, an explicit type annotation is required.
 
@@ -117,12 +13,10 @@ let age: u32 = 18;  // Explicit type annotation
 let number: u32 = "42".parse().expect("Invalid number");
 ```
 
-Rust distinguishes between two categories of primitive data types:
+These notes cover two groups of types.
 
 - Scalar Types - represent a single value.
-    
 - Compound Types - combine multiple values into a single type.
-    
 
 ## Scalar Types
 
@@ -134,10 +28,8 @@ Integers represent whole numbers without decimal places.
 
 Rust distinguishes between **signed** (`i`) and **unsigned** (`u`) integers:
 
-- Signed integers can represent negative and positive numbers.
-    
+- Signed integers can represent negative numbers, zero and positive numbers.
 - Unsigned integers can only represent zero and positive numbers.
-    
 
 |Size|Signed|Unsigned|Signed range|Unsigned range|
 |---|---|---|---|---|
@@ -153,7 +45,7 @@ let port: u16 = 8080;
 let memory: u64 = 8_000_000_000;
 ```
 
-The default integer type is `i32`. 
+The default integer type is `i32`.
 
 #### Integer Literals
 
@@ -174,20 +66,18 @@ let number = 1_000_000;
 let byte = 255u8;
 ```
 
-### Integer Overflow
+#### Integer Overflow
 
 Integer overflow occurs when a calculation produces a value outside the range of its data type.
 
 For example, `u8` can only store values between 0 and 255.
 
-By default, Rust handles overflow differently depending on the build profile:
+At runtime, the default behavior depends on the [Cargo build profile](../rust-fundamentals.md).
 
 - **Debug:** The program panics.
-    
 - **Release:** The value wraps around (e.g. 255 + 1 becomes 0).
-    
 
-Instead of relying on this behavior, Rust provides methods to explicitly handle overflow.
+Rust can reject obvious overflow at compile time. You can also choose how to handle overflow explicitly.
 
 ```rust
 let x: u8 = 255;
@@ -205,7 +95,7 @@ x.saturating_add(1); // 255
 |`overflowing_*`|Returns the result and an overflow indicator|
 |`saturating_*`|Stops at the minimum or maximum value|
 
-### **Floating-Point Types**
+### Floating-Point Types
 
 Floating-point types represent numbers with fractional components.
 
@@ -242,7 +132,7 @@ let x = 5 / 2;     // 2
 let y = 5.0 / 2.0; // 2.5
 ```
 
-### Boolean
+### Booleans
 
 The `bool` type represents either `true` or `false` and occupies one byte.
 
@@ -251,7 +141,7 @@ let online = true;
 let running: bool = false;
 ```
 
-Booleans are primarily used in conditions and control flow.
+Booleans are primarily used in conditions and [control flow](./control-flow.md).
 
 ### Characters
 
@@ -274,7 +164,7 @@ Unlike Java's `char`, Rust's `char` can represent any Unicode scalar value direc
 
 ## Compound Types
 
-Compound types group multiple values into a single value. Rust has two primitive compound types: tuples and arrays.
+Compound types group multiple values into a single value. Two common examples are tuples and arrays.
 
 ### Tuples
 
@@ -305,9 +195,9 @@ println!("Temperature: {temperature}");
 
 #### Unit Type
 
-An empty tuple is called the **unit type** and is represented by `()`.
+The empty tuple `()` is the only value of the **unit type**, also written `()`.
 
-It is commonly used as the return type of functions that do not return a meaningful value, similar to `void` in Java.
+It is commonly used as the return type of [functions](./functions.md) that do not return a meaningful value, similar to `void` in Java.
 
 ### Arrays
 
@@ -353,9 +243,9 @@ let numbers = [10, 20, 30];
 let value = numbers.get(5); // None
 ```
 
-This prevents access to invalid memory locations.
+Using `numbers[5]` would be out of bounds. With `.get(5)`, you get `None` instead of a panic. Both forms prevent invalid memory access.
 
-#### Arrays vs. Vectors
+### Arrays vs. Vectors
 
 |Array|Vector|
 |---|---|
@@ -390,20 +280,8 @@ Use arrays when the number of elements is fixed and vectors when the collection 
 |`ArrayList<Integer>`|`Vec<i32>`|
 |`void`|`()`|
 
-## Printing and Formatting
-
-## Functions
-
-## Control Flow
-
-### If / Else
-
-### Match
-
-### Loops
-
 ## Strings
 
-## Arrays and Vectors
+To be continued.
 
-## Syntax Reference
+[Rust overview](../README.md)

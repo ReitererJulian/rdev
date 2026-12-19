@@ -1,9 +1,9 @@
 # Rust Fundamentals
 
-Rust is a general-purpose programming language that focuses on performance, type safety, concurrency and memory safety.  
-Rust also provides structs, enums, traits, and methods as alternatives to traditional object oriented programming, without relying on classes or inheritance.
+Rust is a general-purpose programming language that focuses on performance, type safety, concurrency and memory safety.
+Rust provides structs, enums, traits, and methods as alternatives to traditional object-oriented programming, without relying on classes or inheritance.
 
-Unlike languages such as Java and Python, Rust does not rely on a garbage collector to manage memory. Instead, it uses an ownership and borrowing system that allows memory to be managed safely without a garbage collector.
+Unlike languages such as Java and Python, Rust does not rely on a garbage collector to manage memory. Rust uses ownership and borrowing to manage memory safely.
 
 Rust combines the low-level control and performance of languages like C and C++ with modern programming concepts and strong compile-time safety guarantees.
 
@@ -14,19 +14,12 @@ Rust was designed to solve common problems in systems programming without sacrif
 Its main advantages are:
 
 - **Performance** - Rust compiles directly to native machine code and provides performance comparable to C and C++.
-    
 - **Memory Safety** - The ownership system and borrow checker prevent common memory-related errors in safe Rust.
-    
 - **No Garbage Collector** - Memory is managed through ownership rules, avoiding garbage collection pauses.
-    
 - **Concurrency** - Rust prevents data races in safe code through its type system and ownership rules.
-    
 - **Low Runtime Overhead** - Rust applications do not require a separate virtual machine or interpreter.
-    
 - **Reliability** - Many programming errors are detected at compile time rather than at runtime.
-    
 - **Modern Tooling** - Cargo provides dependency management, compilation, testing and project management through a single tool.
-    
 
 ## What is Rust used for?
 
@@ -61,15 +54,10 @@ Rust is particularly useful for applications where performance, reliability, sec
 Rust is a good choice when:
 
 - Performance and low resource consumption are important.
-    
 - Direct access to operating system functionality or hardware is required.
-    
 - Developing native applications or command-line tools.
-    
 - Building reliable, long-running services.
-    
 - Memory safety and safe concurrency are important requirements.
-    
 
 However, Rust is not always the best choice. Languages like Python are often more suitable for small scripts, automation and rapid prototyping, while Java provides a mature ecosystem for large business applications.
 
@@ -78,16 +66,31 @@ The choice of programming language should depend on the requirements of the proj
 ## Disadvantages
 
 - Steep learning curve, especially ownership and borrowing.
-    
 - Potentially long compilation times.
-    
 - More complex development compared to higher-level languages.
-    
 - Smaller ecosystem in some application areas.
-    
 - Strict compiler rules can slow down initial development.
 
 ---
+
+## File Names
+
+Rust source files end in `.rs`. Use lowercase letters and separate words with underscores, as in `hello_world.rs`.
+
+## Hello World
+
+Save this program in `main.rs`.
+
+```rust
+fn main() {
+    println!("Hello, world!");
+}
+```
+
+- `fn` declares a [function](./basics/functions.md). A Rust program starts in `main`.
+- The parentheses `()` after `main` are empty because it takes no parameters.
+- The braces `{}` surround the function body.
+- `println!("Hello, world!");` prints the text followed by a new line. The `!` tells you that `println!` is a macro.
 
 ## Compilation
 
@@ -95,7 +98,7 @@ Rust is an `ahead-of-time (AOT) compiled language`, meaning that the source code
 
 To compile a Rust source file, use the Rust compiler `rustc`:
 
-```
+```bash
 rustc main.rs
 ```
 
@@ -110,7 +113,7 @@ After compilation, you have two files:
 
 The compiled binary can be executed directly:
 
-```
+```bash
 ./main
 ```
 
@@ -186,8 +189,6 @@ more optimized executables.
 
 The release executable is stored in `target/release/`.
 
-```
-
 ### Important Cargo Commands
 
 | Command | Description |
@@ -203,4 +204,5 @@ The release executable is stored in `target/release/`.
 | `cargo fmt` | Format source code |
 | `cargo clippy` | Analyze code and suggest improvements |
 | `cargo clean` | Remove generated build artifacts |
-```
+
+[Rust overview](./README.md)
